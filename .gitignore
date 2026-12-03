@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض - Nabd</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#f5f5f5;max-width:420px;margin:auto}
+.screen{display:none;min-height:100vh;background:#fff;padding-bottom:80px}
+.screen.active{display:block}
+.header{background:#ff3b30;color:#fff;padding:15px;text-align:center;font-weight:bold;font-size:20px;position:sticky;top:0}
+.logo{font-size:50px;text-align:center;margin:20px 0 5px}
+.btn{background:#ff3b30;color:#fff;border:none;width:90%;padding:14px;border-radius:12px;font-size:17px;font-weight:bold;margin:15px 5%;cursor:pointer}
+input,select,textarea{width:90%;margin:8px 5%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.card{margin:12px;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:12px}
+.price{color:#ff3b30;font-weight:bold;font-size:18px}
+.wallet{background:linear-gradient(135deg,#ff3b30,#ff7a00);color:#fff;margin:12px;padding:20px;border-radius:16px;text-align:center}
+.wallet h1{font-size:32px}
+.nav{position:fixed;bottom:0;max-width:420px;width:100%;background:#fff;display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px 0}
+.nav button{border:none;background:none;font-size:14px;cursor:pointer}
+.nav button.active{color:#ff3b30;font-weight:bold}
+.chat{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:#ffe0dd;display:flex;align-items:center;justify-content:center;font-size:22px}
+.badge{background:#ff3b30;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.free{background:#fff3cd;padding:10px;margin:12px;border-radius:10px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<div id="login" class="screen active">
+  <div class="logo">❤️<br>نبض</div>
+  <p style="text-align:center;color:#666">كل مشاريعك في مكان واحد</p>
+  <h3 style="text-align:center;margin-top:20px">مرحباً بيك في نبض</h3>
+  <select id="country">
+    <option>السودان +249</option><option>السعودية +966</option>
+    <option>الإمارات +971</option><option>قطر +974</option>
+    <option>الكويت +965</option><option>مصر +20</option>
+    <option>أمريكا +1</option><option>بريطانيا +44</option><option>أوروبا</option>
+  </select>
+  <input placeholder="رقم التلفون - مثال 0912345678">
+  <button class="btn" onclick="show('home')">دخول</button>
+  <button class="btn" style="background:#fff;color:#333;border:1px solid #ddd" onclick="show('home')">سجل بي قوقل</button>
+  <p style="text-align:center;font-size:13px;color:#888">5 إعلانات مجانية وبعدها عمولة 5%</p>
+</div>
+
+<!-- الرئيسية -->
+<div id="home" class="screen">
+  <div class="header">نبض - جميع الدول</div>
+  <div class="free">باقي ليك 3 إعلانات مجانية من 5 - بعدها عمولة 5%</div>
+  <div id="projects"></div>
+</div>
+
+<!-- أنشر -->
+<div id="publish" class="screen">
+  <div class="header">أنشر مشروعك</div>
+  <input id="pname" placeholder="اسم المشروع - مثال كيكة منزلية">
+  <input id="pprice" placeholder="السعر بالريال - مثال 100" type="number">
+  <select id="pcountry"><option>جميع الدول</option><option>السودان</option><option>السعودية</option><option>أمريكا</option><option>أوروبا</option></select>
+  <select><option>التصنيف - أكل</option><option>ملابس</option><option>خدمات</option><option>تقنية</option></select>
+  <textarea id="pdesc" placeholder="وصف المشروع وطريقة التوصيل..."></textarea>
+  <button class="btn" onclick="publishProject()">انشر الآن</button>
+</div>
+
+<!-- الرسائل -->
+<div id="msgs" class="screen">
+  <div class="header">الرسائل</div>
+  <input placeholder="ابحث في الرسائل...">
+  <div class="chat"><div class="avatar">🍰</div><div style="flex:1"><b>أحمد</b><br><small>عايز الكيكة دي بي كم؟</small></div><div class="badge">1</div></div>
+  <div class="chat"><div class="avatar">👗</div><div style="flex:1"><b>سارة</b><br><small>لسه متوفرة العباية؟</small></div></div>
+  <div class="chat"><div class="avatar">✅</div><div style="flex:1"><b>محمد</b><br><small>تمام حولت ليك بي بنكك</small></div></div>
+  <div class="chat"><div class="avatar">🚚</div><div style="flex:1"><b>فاطمة</b><br><small>ممكن توصيل للرياض؟</small></div></div>
+</div>
+
+<!-- حسابي -->
+<div id="me" class="screen">
+  <div class="header">حسابي</div>
+  <div style="text-align:center;padding:20px"><div style="font-size:50px">👤</div><h2>عثمان</h2><p>جدة - السعودية ⭐ 4.9</p></div>
+  <div class="wallet"><p>رصيدك</p><h1 id="balance">350 ريال</h1><button style="background:#fff;color:#ff3b30;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;margin-top:10px" onclick="alert('تم طلب السحب - بيصلك في بنكك / STC Pay')">اسحب قروشك</button></div>
+  <div style="display:flex;justify-content:space-around;text-align:center"><div><b>12</b><br>مشاريعي</div><div><b>8</b><br>مبيعاتي</div><div><b>3 من 5</b><br>مجاني باقي</div></div>
+  <div style="padding:15px"><p>💳 طرق الدفع: بنكك - STC Pay - مدى - Visa</p><p style="margin-top:10px">⚙️ الإعدادات</p><p style="margin-top:10px">🚪 تسجيل خروج</p></div>
+</div>
+
+<div class="nav">
+  <button onclick="show('home')" id="n-home" class="active">🏠<br>الرئيسية</button>
+  <button onclick="show('publish')">➕<br>انشر</button>
+  <button onclick="show('msgs')">💬<br>الرسائل</button>
+  <button onclick="show('me')">👤<br>حسابي</button>
+</div>
+
+<script>
+let balance=350;
+let projects=[
+ {name:"كيكة منزلية بالشوكولاتة",price:100,country:"السودان",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",desc:"كيكة طازة توصيل سريع",likes:24},
+ {name:"عباية سودانية فاخرة",price:250,country:"السعودية",img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600",desc:"خامة أصلية مقاسات كلها",likes:18},
+ {name:"تصميم لوغو احترافي",price:150,country:"أمريكا",img:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600",desc:"تسليم في 24 ساعة",likes:32}
+];
+function render(){
+ document.getElementById('projects').innerHTML=projects.map((p,i)=>`
+  <div class="card"><img src="${p.img}"><div class="card-body">
+  <b>${p.name}</b> <span style="background:#eee;padding:2px 8px;border-radius:10px;font-size:12px">${p.country}</span>
+  <p style="color:#666;font-size:14px">${p.desc}</p>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="price">${p.price} ريال</span><span>❤️ ${p.likes} | 💬 تعليق | ↗️ مشاركة</span></div>
+  </div></div>`).join('');
+}
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+}
+function publishProject(){
+ let n=document.getElementById('pname').value||"مشروع جديد";
+ let pr=document.getElementById('pprice').value||100;
+ let c=document.getElementById('pcountry').value;
+ projects.unshift({name:n,price:pr,country:c,img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600",desc:document.getElementById('pdesc').value||"مشروع جديد",likes:0});
+ render(); show('home'); alert("تم نشر مشروعك! باقي ليك 2 إعلان مجاني");
+}
+render();
+</script>
+</body>
+</html>
